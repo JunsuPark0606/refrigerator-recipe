@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="냉장고에 있는 재료를 입력하고 만들 수 있는 요리를 추천받으세요.">
+    <title>냉장고 속 레시피</title>
+
+    <!-- CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/input.css">
+    <link rel="stylesheet" href="css/result.css">
+
+    <!-- JavaScript 파일 연결 -->
+    <script defer src="js/recipes.js"></script>
+    <script defer src="js/input.js"></script>
+    <script defer src="js/recommend.js"></script>
+    <script defer src="js/result.js"></script>
+</head>
+
+<body>
+
+    <!-- ==================== -->
+    <!-- 팀장: 헤더 및 메뉴 -->
+    <!-- ==================== -->
+
+    <header class="site-header">
+        <h1>냉장고 속 레시피</h1>
+        <p>냉장고에 있는 재료로 오늘의 요리를 찾아보세요!</p>
+
+        <nav aria-label="주 메뉴">
+            <a href="#input-section">재료 입력</a>
+            <a href="#result-section">추천 요리</a>
+            <a href="#guide-section">이용 방법</a>
+        </nav>
+    </header>
+
+    <main class="site-main">
+
+        <!-- ==================== -->
+        <!-- 팀원 1: 재료 입력 영역 -->
+        <!-- ==================== -->
+
+        <section id="input-section" class="input-section">
+
+            <h2>냉장고 재료 입력</h2>
+            <p>현재 가지고 있는 식재료를 하나씩 입력해주세요.</p>
+
+            <form id="ingredient-form" class="ingredient-form">
+
+                <label for="ingredient-input">재료 이름</label>
+
+                <input
+                    type="text"
+                    id="ingredient-input"
+                    name="ingredient"
+                    placeholder="예: 계란, 양파, 감자"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="add-button">
+                    추가
+                </button>
+
+            </form>
+
+            <h3>
+                내가 가지고 있는 재료
+                (<span id="ingredient-count">0</span>개)
+            </h3>
+
+            <p id="ingredient-empty">
+                아직 입력된 재료가 없습니다.
+            </p>
+
+            <!-- 입력된 재료가 표시되는 영역 -->
+            <ul id="ingredient-list" class="ingredient-list">
+            </ul>
+
+            <!-- 입력 관련 메시지 -->
+            <p id="input-message" role="status"></p>
+
+            <button type="button" id="clear-button">
+                전체 삭제
+            </button>
+
+        </section>
+
+
+        <!-- ==================== -->
+        <!-- 팀원 3: 요리 추천 기능 -->
+        <!-- ==================== -->
+
+        <section id="recommend-section" class="recommend-section">
+
+            <h2>오늘은 무엇을 먹을까요?</h2>
+
+            <button type="button" id="recommend-button">
+                요리 추천받기
+            </button>
+
+        </section>
+
+
+        <!-- ==================== -->
+        <!-- 팀원 4: 추천 결과 출력 -->
+        <!-- ==================== -->
+
+        <section id="result-section" class="result-section">
+
+            <h2>추천 요리</h2>
+
+            <p id="result-message" role="status">
+                재료를 입력한 후 추천 버튼을 눌러주세요.
+            </p>
+
+            <!-- 추천된 요리들이 출력되는 영역 -->
+            <div id="recipe-results" class="recipe-grid">
+            </div>
+
+        </section>
+
+
+        <!-- ==================== -->
+        <!-- 팀장: 이용 방법 -->
+        <!-- ==================== -->
+
+        <section id="guide-section" class="guide-section">
+
+            <h2>이용 방법</h2>
+
+            <ol>
+                <li>냉장고에 있는 재료를 입력하고 추가합니다.</li>
+                <li>요리 추천받기 버튼을 누릅니다.</li>
+                <li>재료 일치율과 부족한 재료를 확인합니다.</li>
+                <li>상세 레시피에서 조리 방법을 확인합니다.</li>
+            </ol>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================== -->
+    <!-- 재료 목록 템플릿 -->
+    <!-- 팀원 1이 JS에서 사용 -->
+    <!-- ==================== -->
+
+    <template id="ingredient-template">
+
+        <li class="ingredient-item">
+
+            <span class="ingredient-name"></span>
+
+            <button type="button" class="delete-button">
+                삭제
+            </button>
+
+        </li>
+
+    </template>
+
+
+    <!-- ==================== -->
+    <!-- 추천 요리 카드 템플릿 -->
+    <!-- 팀원 4가 JS에서 사용 -->
+    <!-- ==================== -->
+
+    <template id="recipe-template">
+
+        <article class="recipe-card">
+
+            <img class="recipe-image" alt="" loading="lazy" hidden>
+
+            <div class="recipe-content">
+
+                <!-- 요리 이름 -->
+                <h3 class="recipe-name"></h3>
+
+                <!-- 재료 일치율 -->
+                <p class="match-rate"></p>
+
+                <!-- 보유 재료 -->
+                <p>
+                    보유 재료:
+                    <span class="matched-ingredients"></span>
+                </p>
+
+                <!-- 부족한 재료 -->
+                <p>
+                    부족한 재료:
+                    <span class="missing-ingredients"></span>
+                </p>
+
+                <!-- 상세 레시피 -->
+                <details class="recipe-details">
+
+                    <summary>상세 레시피 보기</summary>
+
+                    <h4>필요한 재료</h4>
+
+                    <ul class="required-ingredients"></ul>
+
+                    <h4>조리 방법</h4>
+
+                    <ol class="recipe-steps"></ol>
+
+                </details>
+
+            </div>
+
+        </article>
+
+    </template>
+
+
+    <!-- ==================== -->
+    <!-- 팀장: 하단 영역 -->
+    <!-- ==================== -->
+
+    <footer class="site-footer">
+        <p>냉장고 속 레시피 | 팀 프로젝트</p>
+    </footer>
+
+    <noscript>
+        요리 추천 기능을 사용하려면 JavaScript를 활성화해주세요.
+    </noscript>
+
+</body>
+</html>
