@@ -1,0 +1,402 @@
+
+/* ========================================
+   냉장고 속 레시피 - 공통 스타일
+   담당자: 팀장
+   파일명: style.css
+======================================== */
+
+
+/* 1. 공통 디자인 변수 */
+
+:root {
+    --primary-color: #234d35;
+    --secondary-color: #397d50;
+    --hover-color: #2b633e;
+    --light-green: #e6efe5;
+    --background-color: #f5f7f2;
+    --white-color: #ffffff;
+    --text-color: #333333;
+    --sub-text-color: #6b7280;
+    --border-color: #dce4dc;
+
+    --border-radius: 16px;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+
+/* 2. 기본 설정 */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: "Pretendard", "Noto Sans KR",
+                 "맑은 고딕", sans-serif;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button,
+input {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid #86b795;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* 3. 상단 헤더 */
+
+.site-header {
+    background: linear-gradient(
+        135deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+
+    color: var(--white-color);
+    text-align: center;
+
+    padding: 45px 20px 30px;
+}
+
+.site-header h1 {
+    margin: 0 0 10px;
+
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.site-header p {
+    margin: 0 0 25px;
+
+    font-size: 16px;
+    color: #dcebdd;
+}
+
+
+/* 4. 상단 메뉴 */
+
+.site-header nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+.site-header nav a {
+    color: var(--white-color);
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    padding: 9px 18px;
+    border-radius: 8px;
+
+    transition:
+        background-color 0.2s,
+        transform 0.2s;
+}
+
+.site-header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+
+/* 5. 전체 페이지 레이아웃 */
+
+.site-main {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 35px 24px 50px;
+
+    flex: 1;
+}
+
+
+/* 6. 각 영역의 공통 디자인 */
+
+.site-main > section {
+    background-color: var(--white-color);
+
+    margin-bottom: 25px;
+    padding: 30px;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: var(--box-shadow);
+
+    scroll-margin-top: 20px;
+}
+
+.site-main > section > h2 {
+    margin: 0 0 15px;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+.site-main > section > p {
+    color: var(--sub-text-color);
+}
+
+
+/* 7. 요리 추천 버튼 영역 */
+
+.recommend-section {
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.recommend-section h2 {
+    margin-bottom: 5px;
+}
+
+#recommend-button {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 17px 25px;
+
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 10px rgba(35, 77, 53, 0.15);
+
+    transition:
+        background-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+#recommend-button:hover:not(:disabled) {
+    background-color: var(--hover-color);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(35, 77, 53, 0.22);
+}
+
+#recommend-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+
+/* 8. 이용 방법 영역 */
+
+.guide-section ol {
+    list-style: none;
+
+    margin: 20px 0 0;
+    padding: 0;
+
+    counter-reset: guide-step;
+}
+
+.guide-section li {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    counter-increment: guide-step;
+}
+
+.guide-section li::before {
+    content: counter(guide-step);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    background-color: var(--light-green);
+    color: var(--primary-color);
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.guide-section li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* 9. 하단 Footer */
+
+.site-footer {
+    background-color: var(--primary-color);
+    color: #dcebdd;
+
+    text-align: center;
+
+    padding: 25px 15px;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* 10. 태블릿 화면 대응 */
+
+@media screen and (max-width: 768px) {
+
+    .site-header {
+        padding: 35px 15px 25px;
+    }
+
+    .site-header h1 {
+        font-size: 30px;
+    }
+
+    .site-header p {
+        font-size: 14px;
+    }
+
+    .site-main {
+        padding: 25px 15px 35px;
+    }
+
+    .site-main > section {
+        padding: 22px;
+        margin-bottom: 20px;
+    }
+
+    .site-main > section > h2 {
+        font-size: 22px;
+    }
+
+    #recommend-button {
+        font-size: 16px;
+    }
+}
+
+
+/* 11. 모바일 화면 대응 */
+
+@media screen and (max-width: 480px) {
+
+    .site-header h1 {
+        font-size: 27px;
+    }
+
+    .site-header nav {
+        gap: 5px;
+    }
+
+    .site-header nav a {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    .site-main {
+        padding: 18px 12px 25px;
+    }
+
+    .site-main > section {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .site-main > section > h2 {
+        font-size: 20px;
+    }
+
+    #recommend-button {
+        padding: 15px;
+    }
+
+    .guide-section li {
+        font-size: 14px;
+        align-items: flex-start;
+    }
+
+    .site-footer p {
+        font-size: 12px;
+    }
+}
+
+
+/* 12. 애니메이션 최소화 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .site-header nav a,
+    #recommend-button {
+        transition: none;
+    }
+
+    .site-header nav a:hover,
+    #recommend-button:hover {
+        transform: none;
+    }
+}

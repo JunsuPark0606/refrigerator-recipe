@@ -1,0 +1,414 @@
+
+/* ========================================
+   냉장고 속 레시피 - 재료 입력 스타일
+   담당자: 팀원 1
+   파일명: css/input.css
+======================================== */
+
+
+/* 1. 재료 입력 영역 */
+
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-section > p {
+    margin: 0;
+    color: var(--sub-text-color);
+}
+
+
+/* 2. 재료 입력 양식 */
+
+.ingredient-form {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    gap: 10px;
+    align-items: center;
+
+    margin: 10px 0;
+}
+
+.ingredient-form label {
+    grid-column: 1 / -1;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: var(--text-color);
+}
+
+
+/* 3. 재료 입력창 */
+
+#ingredient-input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    background-color: var(--white-color);
+    color: var(--text-color);
+
+    font-size: 16px;
+
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+#ingredient-input::placeholder {
+    color: #9ca3af;
+}
+
+#ingredient-input:focus {
+    border-color: var(--secondary-color);
+
+    outline: none;
+
+    box-shadow: 0 0 0 3px rgba(57, 125, 80, 0.15);
+}
+
+
+/* 4. 재료 추가 버튼 */
+
+#add-button {
+    padding: 14px 24px;
+
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    border: none;
+    border-radius: 10px;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s,
+        transform 0.2s;
+}
+
+#add-button:hover:not(:disabled) {
+    background-color: var(--hover-color);
+
+    transform: translateY(-2px);
+}
+
+#add-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+
+/* 5. 보유 재료 제목 */
+
+.input-section h3 {
+    margin: 10px 0 0;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-color);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: var(--text-color);
+}
+
+
+/* 6. 입력된 재료 개수 */
+
+#ingredient-count {
+    color: var(--secondary-color);
+
+    font-weight: 800;
+}
+
+
+/* 7. 재료가 없을 때 표시되는 안내 */
+
+#ingredient-empty {
+    margin: 0;
+    padding: 25px 15px;
+
+    background-color: var(--background-color);
+
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+
+    color: var(--sub-text-color);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* 8. 입력된 재료 목록 */
+
+.ingredient-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 15px;
+
+    list-style: none;
+
+    background-color: var(--background-color);
+
+    border-radius: 12px;
+}
+
+/* 재료 목록이 비어 있으면 숨김 */
+
+.ingredient-list:empty {
+    display: none;
+}
+
+
+/* 9. 개별 재료 항목 */
+
+.input-section .ingredient-item {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    max-width: 100%;
+
+    padding: 8px 12px 8px 16px;
+
+    background-color: var(--light-green);
+    color: var(--primary-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: background-color 0.2s;
+}
+
+.input-section .ingredient-item:hover {
+    background-color: #d9e8d8;
+}
+
+
+/* 10. 개별 재료 이름 */
+
+.input-section .ingredient-name {
+    overflow-wrap: anywhere;
+
+    line-height: 1.5;
+
+    font-weight: 600;
+}
+
+
+/* 11. 개별 재료 삭제 버튼 */
+
+.input-section .delete-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    min-width: 28px;
+    min-height: 28px;
+
+    padding: 4px 8px;
+
+    background-color: #d1e1d1;
+    color: var(--primary-color);
+
+    border: none;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+.input-section .delete-button:hover {
+    background-color: #b84949;
+    color: var(--white-color);
+}
+
+
+/* 12. 입력 관련 안내 메시지 */
+
+#input-message {
+    margin: 0;
+
+    min-height: 22px;
+
+    color: var(--secondary-color);
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* 입력 오류 메시지 */
+
+#input-message.error {
+    color: #c0392b;
+}
+
+/* 정상 처리 메시지 */
+
+#input-message.success {
+    color: var(--secondary-color);
+}
+
+/* 메시지가 없으면 공간을 차지하지 않음 */
+
+#input-message:empty {
+    display: none;
+}
+
+
+/* 13. 전체 삭제 버튼 */
+
+#clear-button {
+    align-self: flex-end;
+
+    padding: 9px 16px;
+
+    background-color: transparent;
+    color: #b84949;
+
+    border: 1px solid #d9a2a2;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+#clear-button:hover:not(:disabled) {
+    background-color: #b84949;
+    color: var(--white-color);
+
+    border-color: #b84949;
+}
+
+#clear-button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* 14. 태블릿 화면 대응 */
+
+@media screen and (max-width: 768px) {
+
+    .input-section {
+        gap: 12px;
+    }
+
+    #ingredient-input {
+        padding: 12px 14px;
+    }
+
+    #add-button {
+        padding: 12px 20px;
+    }
+
+    .ingredient-list {
+        gap: 8px;
+        padding: 12px;
+    }
+}
+
+
+/* 15. 모바일 화면 대응 */
+
+@media screen and (max-width: 480px) {
+
+    .ingredient-form {
+        gap: 8px;
+    }
+
+    #ingredient-input {
+        padding: 12px;
+
+        font-size: 16px;
+    }
+
+    #add-button {
+        padding: 12px 16px;
+
+        font-size: 14px;
+    }
+
+    .input-section h3 {
+        font-size: 16px;
+    }
+
+    .ingredient-list {
+        padding: 10px;
+
+        gap: 7px;
+    }
+
+    .input-section .ingredient-item {
+        padding: 6px 9px 6px 12px;
+
+        font-size: 13px;
+    }
+
+    .input-section .delete-button {
+        font-size: 11px;
+    }
+
+    #clear-button {
+        padding: 8px 12px;
+
+        font-size: 13px;
+    }
+
+    #input-message {
+        font-size: 13px;
+    }
+}
+
+
+/* 16. 애니메이션 최소화 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #ingredient-input,
+    #add-button,
+    #clear-button,
+    .input-section .ingredient-item,
+    .input-section .delete-button {
+        transition: none;
+    }
+
+    #add-button:hover {
+        transform: none;
+    }
+}

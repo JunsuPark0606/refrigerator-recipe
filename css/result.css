@@ -1,0 +1,421 @@
+
+/* ========================================
+   냉장고 속 레시피 - 추천 결과 스타일
+   담당자: 팀원 4
+   파일명: css/result.css
+======================================== */
+
+
+/* 1. 추천 결과 영역 */
+
+.result-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+/* 2. 추천 결과 안내 메시지 */
+
+#result-message {
+    margin: 0 0 10px;
+
+    padding: 15px 18px;
+
+    background-color: var(--background-color);
+    color: var(--sub-text-color);
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    text-align: center;
+}
+
+#result-message:empty {
+    display: none;
+}
+
+/* 오류 안내 메시지 */
+
+#result-message.error {
+    background-color: #fdf0f0;
+    color: #b84949;
+}
+
+/* 정상 안내 메시지 */
+
+#result-message.success {
+    background-color: var(--light-green);
+    color: var(--primary-color);
+}
+
+
+/* 3. 추천 요리 전체 배치 */
+
+.result-section .recipe-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
+    align-items: start;
+
+    gap: 20px;
+}
+
+/* 추천 결과가 없으면 숨김 */
+
+.result-section .recipe-grid:empty {
+    display: none;
+}
+
+
+/* 4. 개별 요리 카드 */
+
+.result-section .recipe-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background-color: var(--white-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: var(--box-shadow);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.result-section .recipe-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+
+/* 5. 요리 이미지 */
+
+.result-section .recipe-image {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 10;
+
+    object-fit: cover;
+
+    background-color: var(--light-green);
+}
+
+/* 이미지가 없는 경우 숨김 */
+
+.result-section .recipe-image[hidden] {
+    display: none;
+}
+
+
+/* 6. 요리 정보 영역 */
+
+.result-section .recipe-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+.result-section .recipe-content p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: var(--text-color);
+}
+
+
+/* 7. 요리 이름 */
+
+.result-section .recipe-name {
+    margin: 0;
+
+    color: var(--primary-color);
+
+    font-size: 21px;
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* 8. 재료 일치율 */
+
+.result-section .recipe-content .match-rate {
+    padding: 10px 12px;
+
+    background-color: var(--light-green);
+    color: var(--secondary-color);
+
+    border-radius: 8px;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    text-align: center;
+}
+
+
+/* 9. 보유 재료 */
+
+.result-section .matched-ingredients {
+    color: var(--secondary-color);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 10. 부족한 재료 */
+
+.result-section .missing-ingredients {
+    color: #b84949;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+/* 부족한 재료가 없는 경우 */
+
+.result-section .missing-ingredients.complete {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+
+/* 11. 상세 레시피 영역 */
+
+.result-section .recipe-details {
+    margin-top: 5px;
+
+    background-color: var(--background-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+
+/* 12. 상세 레시피 열기 버튼 */
+
+.result-section .recipe-details summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 15px;
+
+    color: var(--primary-color);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    list-style: none;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+/* 기본 화살표 제거 */
+
+.result-section .recipe-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* 새로운 화살표 표시 */
+
+.result-section .recipe-details summary::after {
+    content: "▼";
+
+    font-size: 11px;
+
+    flex-shrink: 0;
+
+    transition: transform 0.2s;
+}
+
+.result-section .recipe-details summary:hover {
+    background-color: var(--light-green);
+}
+
+/* 상세 레시피를 열었을 때 */
+
+.result-section .recipe-details[open] summary {
+    background-color: var(--light-green);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.result-section .recipe-details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.result-section .recipe-details summary:focus-visible {
+    outline: 3px solid #86b795;
+    outline-offset: -3px;
+}
+
+
+/* 13. 상세 레시피 소제목 */
+
+.result-section .recipe-details h4 {
+    margin: 16px 15px 10px;
+
+    color: var(--primary-color);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* 14. 전체 필요 재료 목록 */
+
+.result-section .required-ingredients {
+    margin: 0 15px 15px;
+    padding-left: 20px;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.result-section .required-ingredients li {
+    padding: 3px 0;
+
+    overflow-wrap: anywhere;
+}
+
+.result-section .required-ingredients li::marker {
+    color: var(--secondary-color);
+}
+
+
+/* 15. 상세 조리 순서 */
+
+.result-section .recipe-steps {
+    margin: 0 15px 18px;
+    padding-left: 22px;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.result-section .recipe-steps li {
+    margin-bottom: 8px;
+
+    padding-left: 3px;
+
+    overflow-wrap: anywhere;
+}
+
+.result-section .recipe-steps li::marker {
+    color: var(--secondary-color);
+
+    font-weight: 700;
+}
+
+.result-section .recipe-steps li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* 16. 태블릿 화면 대응 */
+
+@media screen and (max-width: 900px) {
+
+    .result-section .recipe-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+        gap: 16px;
+    }
+
+    .result-section .recipe-content {
+        padding: 18px;
+    }
+
+    .result-section .recipe-name {
+        font-size: 19px;
+    }
+}
+
+
+/* 17. 모바일 화면 대응 */
+
+@media screen and (max-width: 600px) {
+
+    .result-section .recipe-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 15px;
+    }
+
+    .result-section .recipe-content {
+        padding: 16px;
+
+        gap: 10px;
+    }
+
+    .result-section .recipe-name {
+        font-size: 20px;
+    }
+
+    .result-section .recipe-content .match-rate {
+        font-size: 16px;
+    }
+
+    #result-message {
+        padding: 12px;
+
+        font-size: 13px;
+    }
+}
+
+
+/* 18. 애니메이션 최소화 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .result-section .recipe-card,
+    .result-section .recipe-details summary,
+    .result-section .recipe-details summary::after {
+        transition: none;
+    }
+
+    .result-section .recipe-card:hover {
+        transform: none;
+    }
+}
