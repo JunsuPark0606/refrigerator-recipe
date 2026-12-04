@@ -165,7 +165,7 @@
     padding: 10px 12px;
 
     background-color: var(--light-green);
-    color: var(--secondary-color);
+    color: #5f6b3a;    /* 카키 */
 
     border-radius: 8px;
 
@@ -179,7 +179,7 @@
 /* 9. 보유 재료 */
 
 .result-section .matched-ingredients {
-    color: var(--secondary-color);
+    color: #5f6b3a;    /* 카키 */
 
     font-size: 14px;
     font-weight: 500;
@@ -191,7 +191,7 @@
 /* 10. 부족한 재료 */
 
 .result-section .missing-ingredients {
-    color: #b84949;
+    color: #7d2a3c;    /* 버건디 */
 
     font-size: 14px;
     font-weight: 500;
@@ -202,7 +202,7 @@
 /* 부족한 재료가 없는 경우 */
 
 .result-section .missing-ingredients.complete {
-    color: var(--secondary-color);
+    color: #5f6b3a;    /* 카키 */
     font-weight: 600;
 }
 
