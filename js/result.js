@@ -1,7 +1,7 @@
 
 /* ========================================
    냉장고 속 레시피 - 추천 결과 출력
-   담당자: 팀원 4
+   담당자: 우승희
    파일명: js/result.js
 ======================================== */
 
@@ -28,7 +28,7 @@ function displayResults(results) {
 
     /* 3. 추천 결과가 없는 경우 */
 
-    if (results.length === 0) {
+   if (!Array.isArray(results) || results.length === 0) {
 
         resultMessage.textContent =
             "입력한 재료로 추천할 수 있는 요리가 없습니다.";
