@@ -381,7 +381,9 @@
     }
 
     .input-section .delete-button {
-        font-size: 11px;
+        min-width: 36px;
+        min-height: 36px;
+        font-size: 12px;
     }
 
     #clear-button {
@@ -408,7 +410,8 @@
         transition: none;
     }
 
-    #add-button:hover {
+    #add-button:hover:not(:disabled),
+    #add-button:active:not(:disabled) {
         transform: none;
     }
 }

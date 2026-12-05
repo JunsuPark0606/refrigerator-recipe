@@ -224,7 +224,8 @@ const selectedIngredients = [];
         addIngredient();
 
     });
-
+    // 빈 입력과 공백만 입력한 경우를 같은 메시지로 안내한다.
+    ingredientForm.noValidate = true;
 
     /* 9. 전체 삭제 버튼 이벤트 */
 
