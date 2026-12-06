@@ -1,4 +1,10 @@
 
+/* ========================================
+   냉장고 속 레시피 - 요리 추천 알고리즘
+   담당자: 팀원 3
+   파일명: js/recommend.js
+======================================== */
+
 function recommendRecipes(ingredients) {
     // 입력 검사 및 중복 제거
     const input = new Set(Array.isArray(ingredients) 
