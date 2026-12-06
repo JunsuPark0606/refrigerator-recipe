@@ -551,25 +551,25 @@ git pull origin main
 팀원 1 예시:
 
 ```bash
-git switch -c feature/input
+git switch feature/input
 ```
 
 팀원 2:
 
 ```bash
-git switch -c feature/recipes
+git switch feature/recipes
 ```
 
 팀원 3:
 
 ```bash
-git switch -c feature/recommend
+git switch feature/recommend
 ```
 
 팀원 4:
 
 ```bash
-git switch -c feature/result
+git switch feature/result
 ```
 
 ### 5) VS Code 실행 및 담당 파일 수정
