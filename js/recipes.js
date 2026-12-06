@@ -263,7 +263,7 @@ const recipes = [
 
     {
         name: "감자조림",
-        ingredients: ["감자", "양파", "당근"],
+        ingredients: ["감자", "양파", "당근", "마늘"],
         image: "images/braised-potato.jpg",
         instructions: [
             "감자와 양파, 당근을 먹기 좋은 크기로 썬다.",
